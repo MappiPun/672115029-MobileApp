@@ -11,11 +11,14 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Mappi Shop',
+      title: 'Pattama World',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        fontFamily: 'maa', // ต้องตรงกับ family ใน pubspec.yaml
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 107, 156, 146),
+        ),
       ),
-      home: const MyHomePage(title: 'Mappi Shop'),
+      home: const MyHomePage(title: 'Pattama Shop'),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -52,45 +55,53 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Column(
-        children: [
-          priceTextField(),
-          amountTextField(),
-          calculateButton(),
-          showTotalText(),
-          receiveMoneyTextField(),
-          changeCalculateButton(),
-          showChangeText(),
-        ],
-      ),
-    );
-  }
-
-  Widget priceTextField() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: TextField(
-        controller: price,
-        decoration: const InputDecoration(
-          border: OutlineInputBorder(),
-          labelText: "price per item",
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            titleText(),
+            Image.asset("assets/lisa.PNG", height: 150),
+            const SizedBox(height: 20),
+            myTextField("price per item", price),
+            myTextField("amount of items", amount),
+            calculateButton(),
+            showTotalText(),
+            const SizedBox(height: 20),
+            myTextField("get money", change),
+            changeCalculateButton(),
+            showChangeText(),
+            const SizedBox(height: 20),
+          ],
         ),
-        keyboardType: TextInputType.number,
-        inputFormatters: <TextInputFormatter>[
-          FilteringTextInputFormatter.digitsOnly,
-        ],
       ),
     );
   }
 
-  Widget amountTextField() {
+  // หัวข้อ: ตัวหนา ตัวเอียง ใหญ่ขึ้น สีฟ้า (cyan) + พื้นหลัง
+  Widget titleText() {
+    return const Text(
+      'Pattama Shop',
+      style: TextStyle(
+        fontSize: 40,
+        fontWeight: FontWeight.bold,
+        fontStyle: FontStyle.italic,
+        backgroundColor: Color.fromARGB(255, 196, 240, 219),
+        color: Colors.cyan,
+      ),
+    );
+  }
+
+  // TextField ใช้ร่วมกันทุกช่อง (รับ label + controller)
+  Widget myTextField(String text, TextEditingController control) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: TextField(
-        controller: amount,
-        decoration: const InputDecoration(
-          border: OutlineInputBorder(),
-          labelText: "amount of items",
+        controller: control,
+        style: const TextStyle(fontFamily: 'maa'),
+        decoration: InputDecoration(
+          border: const OutlineInputBorder(),
+          labelText: text,
+          labelStyle: const TextStyle(fontFamily: 'maa'),
         ),
         keyboardType: TextInputType.number,
         inputFormatters: <TextInputFormatter>[
@@ -117,24 +128,7 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   Widget showTotalText() {
-    return Text("total : $_total Baht");
-  }
-
-  Widget receiveMoneyTextField() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: TextField(
-        controller: change,
-        decoration: const InputDecoration(
-          border: OutlineInputBorder(),
-          labelText: "get money",
-        ),
-        keyboardType: TextInputType.number,
-        inputFormatters: <TextInputFormatter>[
-          FilteringTextInputFormatter.digitsOnly,
-        ],
-      ),
-    );
+    return Text("Total : $_total Baht");
   }
 
   Widget changeCalculateButton() {

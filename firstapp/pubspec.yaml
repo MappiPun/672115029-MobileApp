@@ -88,3 +88,14 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/lisa.PNG
+
+  fonts:
+    - family: maa
+      fonts:
+        - asset: font/maaja ver 1.00.ttf
