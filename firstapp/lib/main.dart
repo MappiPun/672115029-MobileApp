@@ -11,14 +11,14 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Pattama World',
+      title: 'Papon World',
       theme: ThemeData(
-        fontFamily: 'maa', // ต้องตรงกับ family ใน pubspec.yaml
+        fontFamily: 'maa',
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color.fromARGB(255, 107, 156, 146),
         ),
       ),
-      home: const MyHomePage(title: 'Pattama Shop'),
+      home: const MyHomePage(title: 'Mappi Shop'),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -77,10 +77,9 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-  // หัวข้อ: ตัวหนา ตัวเอียง ใหญ่ขึ้น สีฟ้า (cyan) + พื้นหลัง
   Widget titleText() {
     return const Text(
-      'Pattama Shop',
+      'Mappi Shop',
       style: TextStyle(
         fontSize: 40,
         fontWeight: FontWeight.bold,
@@ -91,7 +90,6 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-  // TextField ใช้ร่วมกันทุกช่อง (รับ label + controller)
   Widget myTextField(String text, TextEditingController control) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
