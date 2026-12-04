@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b5c2329d-b0f6-417b-81bf-7c1d4756f7f4" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/firstapp.zip" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter/dev/missing_dependency_tests/analysis_options.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter/dev/missing_dependency_tests/analysis_options.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter/pubspec.lock" afterDir="false" />
     </list>

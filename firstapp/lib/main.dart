@@ -60,7 +60,7 @@ class _MyHomePageState extends State<MyHomePage> {
           children: [
             const SizedBox(height: 20),
             titleText(),
-            Image.asset("assets/IDK.PNG", height: 150),
+            Image.asset("assets/IDK.png", height: 150),
             const SizedBox(height: 20),
             myTextField("price per item", price),
             myTextField("amount of items", amount),
