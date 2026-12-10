@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:firstapp/details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -50,6 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    List mydata = ['Sticker', 'Keychain', 'Postcard'];
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -71,6 +73,25 @@ class _MyHomePageState extends State<MyHomePage> {
             changeCalculateButton(),
             showChangeText(),
             const SizedBox(height: 20),
+            ListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (BuildContext context, int index) {
+                return ListTile(
+                  leading: const FlutterLogo(),
+                  title: Text(mydata[index]),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DetailsPage(),
+                      ),
+                    );
+                  },
+                );
+              },
+              itemCount: mydata.length,
+            ),
           ],
         ),
       ),
